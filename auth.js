@@ -32,10 +32,10 @@ document.getElementById("checkoutBtn").onclick = async e => {
   const btn = e.currentTarget;
   if (!sb) return alert("Checkout isn’t switched on yet.");
   btn.disabled = true;
-  const { data, error } = await sb.functions.invoke("create-checkout-session", { body: { items: cart.map(x => ({ id: x.id, quantity: x.qty })) } });
+  const { data, error } = await sb.functions.invoke("create-checkout-session", { body: { items: cart.map(x => ({ id: x.id, quantity: x.qty })), promo: document.getElementById("promoCode").value.trim() } });
   if (data?.url) return location.assign(data.url);
   btn.disabled = false;
-  alert("Checkout couldn’t start. An item may be out of stock. Please try again.");
+  alert(data?.error || "Checkout couldn’t start. Please try again.");
 };
 sb?.auth.onAuthStateChange((_, session) => {
   user = session?.user ?? null;
