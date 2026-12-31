@@ -32,6 +32,7 @@ document.getElementById("checkoutBtn").onclick = async e => {
   const btn = e.currentTarget;
   if (!sb) return alert("Checkout isn’t switched on yet.");
   btn.disabled = true;
+  brn.textcontent = "Please Wait...";
   const { data, error } = await sb.functions.invoke("create-checkout-session", { body: { items: cart.map(x => ({ id: x.id, quantity: x.qty })), promo: document.getElementById("promoCode").value.trim() } });
   if (data?.url) return location.assign(data.url);
   btn.disabled = false;
